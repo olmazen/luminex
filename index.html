@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LUMINEX — Заборы из нержавейки с фрезировкой и подсветкой</title>
+<meta name="description" content="Премиум-заборы из нержавеющей стали с лазерной фрезировкой и интегрированной LED-подсветкой. Индивидуальный дизайн под заказ." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+:root{
+  --bg-deep:#0a0907;--bg:#11100d;--surface:#1f1c17;
+  --line:#2a2620;--line-soft:#1a1814;
+  --text:#ece8df;--text-dim:#8a8377;--text-mute:#58524a;
+  --amber:#f0a042;--amber-bright:#ffb95a;--amber-glow:#ffcb7d;--amber-deep:#c47a25;
+  --max-w:1320px;--ease:cubic-bezier(0.16,1,0.3,1);
+}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter Tight',sans-serif;font-weight:400;line-height:1.55;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(240,160,66,0.05),transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(240,160,66,0.025),transparent 70%);
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:0.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit}
+
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber)}
+.section-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.5rem,5.5vw,4.5rem);letter-spacing:-0.02em;line-height:1.0}
+.section-title em{font-style:italic;color:var(--amber-bright);font-weight:400}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(20px,4vw,48px);position:relative;z-index:2}
+section{padding:clamp(80px,12vw,160px) 0;position:relative}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;background:rgba(17,16,13,0.6);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--line-soft);transition:padding 0.4s var(--ease)}
+header.scrolled{padding:12px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;letter-spacing:0.08em}
+.logo .dot{width:6px;height:6px;background:var(--amber);border-radius:50%;box-shadow:0 0 12px var(--amber)}
+.logo .sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:0.18em;margin-left:6px}
+.nav-links{display:flex;gap:36px}
+.nav-links a{font-size:13px;color:var(--text-dim);letter-spacing:0.04em;transition:color 0.3s var(--ease);position:relative;padding:4px 0}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--amber);transition:width 0.4s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:20px}
+.lang-switch{display:flex;gap:4px;font-family:'JetBrains Mono',monospace;font-size:11px;align-items:center}
+.lang-switch button{padding:6px 8px;color:var(--text-mute);letter-spacing:0.1em;transition:color 0.3s var(--ease)}
+.lang-switch button.active{color:var(--amber)}
+.lang-switch button:hover{color:var(--text)}
+.lang-switch .sep{color:var(--text-mute)}
+.cta-btn{background:var(--amber);color:var(--bg-deep);padding:12px 22px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;border-radius:2px;transition:all 0.3s var(--ease);display:inline-block}
+.cta-btn:hover{background:var(--amber-bright);box-shadow:0 0 30px rgba(255,185,90,0.4);transform:translateY(-1px)}
+.cta-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.cta-btn.ghost:hover{border-color:var(--amber);color:var(--amber);box-shadow:none;transform:none;background:transparent}
+.burger{display:none}
+.mobile-menu{display:none}
+
+/* HERO */
+.hero{min-height:100vh;padding:140px 0 80px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::before{content:'';position:absolute;inset:0;background-image:url('images/hero-night.jpg');background-size:cover;background-position:center;filter:brightness(0.55) contrast(1.05) saturate(1.1)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,16,13,0.4) 0%,rgba(17,16,13,0.3) 50%,rgba(17,16,13,0.95) 100%),linear-gradient(90deg,rgba(17,16,13,0.85) 0%,transparent 60%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:60px;align-items:end}
+.hero-content{max-width:780px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,8vw,7rem);line-height:0.92;letter-spacing:-0.025em;margin:24px 0 36px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;animation:rise 1.2s var(--ease) backwards}
+.hero h1 .line:nth-child(1)>span{animation-delay:0.2s}
+.hero h1 .line:nth-child(2)>span{animation-delay:0.4s}
+.hero h1 .line:nth-child(3)>span{animation-delay:0.6s}
+.hero h1 em{font-style:italic;background:linear-gradient(120deg,var(--amber-glow),var(--amber));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes rise{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.hero p{font-size:clamp(15px,1.4vw,18px);color:var(--text-dim);max-width:540px;margin-bottom:40px;animation:fadeIn 1.2s var(--ease) 0.9s backwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:fadeIn 1.2s var(--ease) 1.1s backwards}
+.hero-meta{position:absolute;right:clamp(20px,4vw,48px);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:28px;border-left:1px solid var(--line);padding-left:24px;animation:fadeIn 1s var(--ease) 1.3s backwards}
+.hero-meta .stat .num{font-family:'Cormorant Garamond',serif;font-size:36px;line-height:1;color:var(--amber-bright);font-weight:400}
+.hero-meta .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:0.18em;text-transform:uppercase;margin-top:6px}
+@media (max-width:1000px){.hero-meta{display:none}}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-dim);display:flex;flex-direction:column;align-items:center;gap:10px;animation:fadeIn 1s var(--ease) 1.5s backwards}
+.hero-scroll .line-dn{width:1px;height:40px;background:linear-gradient(180deg,var(--amber),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.4}50%{opacity:1}}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:22px 0;overflow:hidden;background:var(--bg-deep);position:relative;z-index:2}
+.marquee-track{display:flex;gap:64px;animation:marquee 40s linear infinite;white-space:nowrap;width:max-content;align-items:center}
+.marquee-track span:not(.mdot){font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--text-dim)}
+.marquee-track .mdot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);flex-shrink:0;display:inline-block}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* TECH */
+.tech{background:var(--bg-deep)}
+.tech-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:80px}
+@media (max-width:800px){.tech-head{grid-template-columns:1fr;gap:24px}}
+.tech-head p{color:var(--text-dim);max-width:480px}
+.layers{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+@media (max-width:900px){.layers{grid-template-columns:1fr;gap:60px}}
+.layers-viz{position:relative;aspect-ratio:1/1}
+.layers-viz svg{width:100%;height:100%;overflow:visible}
+.layer-list{display:flex;flex-direction:column;gap:4px}
+.layer-item{border-top:1px solid var(--line);padding:28px 0;display:grid;grid-template-columns:60px 1fr;gap:24px;align-items:start;transition:padding 0.4s var(--ease);cursor:pointer}
+.layer-item:last-child{border-bottom:1px solid var(--line)}
+.layer-item .num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-mute);letter-spacing:0.15em;padding-top:6px}
+.layer-item h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:28px;line-height:1.1;margin-bottom:10px;letter-spacing:-0.01em;transition:color 0.3s var(--ease)}
+.layer-item p{color:var(--text-dim);font-size:14.5px}
+.layer-item:hover{padding-left:12px}
+.layer-item:hover h3,.layer-item.active h3{color:var(--amber-bright)}
+
+/* CATALOG */
+.catalog-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+.catalog-head p{color:var(--text-dim);max-width:440px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:48px}
+.filter-btn{padding:10px 18px;border:1px solid var(--line);border-radius:100px;font-size:12px;color:var(--text-dim);letter-spacing:0.05em;transition:all 0.3s var(--ease)}
+.filter-btn:hover{border-color:var(--text-dim);color:var(--text)}
+.filter-btn.active{background:var(--amber);color:var(--bg-deep);border-color:var(--amber);font-weight:500}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{position:relative;border:1px solid var(--line);overflow:hidden;background:var(--surface);transition:all 0.5s var(--ease);display:flex;flex-direction:column}
+.card:hover{border-color:var(--amber);transform:translateY(-4px)}
+.card-img{aspect-ratio:4/5;overflow:hidden;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s var(--ease),filter 0.6s var(--ease);filter:brightness(0.95)}
+.card:hover .card-img img{transform:scale(1.05);filter:brightness(1.05)}
+.card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,9,7,0.85));pointer-events:none}
+.card-badge{position:absolute;top:16px;left:16px;background:rgba(10,9,7,0.7);backdrop-filter:blur(8px);padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;color:var(--amber);text-transform:uppercase;z-index:2}
+.card-body{padding:22px 24px 26px}
+.card-body h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;letter-spacing:-0.01em;margin-bottom:8px}
+.card-body .desc{font-size:13.5px;color:var(--text-dim);margin-bottom:16px;min-height:42px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.card-foot .price{font-family:'Cormorant Garamond',serif}
+.card-foot .price .from{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:0.12em;text-transform:uppercase}
+.card-foot .price .val{display:block;font-size:22px;color:var(--amber-bright);margin-top:2px}
+.card-foot .price .unit{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);margin-left:2px}
+.card-arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.3s var(--ease)}
+.card:hover .card-arrow{background:var(--amber);border-color:var(--amber);color:var(--bg-deep);transform:rotate(-45deg)}
+
+/* GALLERY */
+.gallery{background:var(--bg-deep)}
+.gallery-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:180px;gap:14px;margin-top:60px}
+.g-item{overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--line-soft)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s var(--ease),filter 0.6s var(--ease);filter:brightness(0.85) saturate(1.05)}
+.g-item:hover img{transform:scale(1.06);filter:brightness(1.05) saturate(1.15)}
+.g-item::after{content:attr(data-label);position:absolute;left:16px;bottom:14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text);opacity:0;transition:opacity 0.4s var(--ease)}
+.g-item:hover::after{opacity:1}
+.g-1{grid-column:span 3;grid-row:span 2}
+.g-2{grid-column:span 3;grid-row:span 1}
+.g-3{grid-column:span 2;grid-row:span 1}
+.g-4{grid-column:span 1;grid-row:span 1}
+.g-5{grid-column:span 2;grid-row:span 2}
+.g-6{grid-column:span 2;grid-row:span 1}
+.g-7{grid-column:span 2;grid-row:span 1}
+@media (max-width:900px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .g-1,.g-2,.g-3,.g-4,.g-5,.g-6,.g-7{grid-column:span 1;grid-row:span 1}
+  .g-1,.g-5{grid-column:span 2}
+}
+
+/* CALC */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+@media (max-width:900px){.calc-wrap{grid-template-columns:1fr;gap:50px}}
+.calc-form{background:var(--bg-deep);border:1px solid var(--line);padding:40px}
+.calc-row{margin-bottom:26px}
+.calc-row:last-child{margin-bottom:0}
+.calc-row label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px}
+.calc-row .lbl-flex{display:flex;justify-content:space-between;align-items:baseline}
+.calc-row .lbl-flex .val{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--amber-bright)}
+.calc-row input[type="range"]{width:100%;height:4px;background:var(--line);border-radius:2px;appearance:none;-webkit-appearance:none;outline:none}
+.calc-row input[type="range"]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--amber);cursor:pointer;box-shadow:0 0 0 4px rgba(240,160,66,0.15);transition:transform 0.2s}
+.calc-row input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.calc-row input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--amber);cursor:pointer;border:none;box-shadow:0 0 0 4px rgba(240,160,66,0.15)}
+.option-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.option-group button{padding:14px 12px;border:1px solid var(--line);font-size:13px;color:var(--text-dim);transition:all 0.3s var(--ease);text-align:left}
+.option-group button:hover{border-color:var(--text-dim);color:var(--text)}
+.option-group button.selected{border-color:var(--amber);color:var(--amber-bright);background:rgba(240,160,66,0.05)}
+.calc-result{position:sticky;top:100px}
+.calc-result .eyebrow{margin-bottom:16px}
+.calc-result .price-big{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,7vw,5.5rem);line-height:1;letter-spacing:-0.025em;background:linear-gradient(120deg,var(--amber-glow),var(--amber-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:16px 0 8px}
+.calc-result .price-note{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;color:var(--text-dim);text-transform:uppercase;margin-bottom:32px}
+.calc-breakdown{border-top:1px solid var(--line);padding-top:24px;margin-bottom:32px}
+.calc-breakdown .row{display:flex;justify-content:space-between;padding:12px 0;font-size:14px;border-bottom:1px solid var(--line-soft)}
+.calc-breakdown .row:last-child{border-bottom:none}
+.calc-breakdown .row .k{color:var(--text-dim)}
+.calc-breakdown .row .v{font-family:'JetBrains Mono',monospace;font-size:13px}
+
+/* REVIEWS */
+.reviews{background:var(--bg-deep)}
+.reviews-head{margin-bottom:60px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.reviews-grid{grid-template-columns:1fr}}
+.review{background:var(--bg);border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:20px;position:relative}
+.review .qm{font-family:'Cormorant Garamond',serif;font-size:70px;line-height:0.6;color:var(--amber);opacity:0.4;position:absolute;top:30px;right:24px}
+.review .stars{display:flex;gap:3px;color:var(--amber);font-size:14px}
+.review .text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;line-height:1.45;color:var(--text);flex-grow:1}
+.review .author{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+.review .author .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--amber-deep),var(--amber-bright));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--bg-deep);font-weight:500}
+.review .author .info{font-size:13px}
+.review .author .info .name{color:var(--text);margin-bottom:2px}
+.review .author .info .loc{color:var(--text-mute);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase}
+
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:0.8fr 1fr;gap:80px}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:40px}}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-top:1px solid var(--line);overflow:hidden}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;transition:color 0.3s var(--ease)}
+.faq-q:hover{color:var(--amber-bright)}
+.faq-q .icon{width:26px;height:26px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all 0.4s var(--ease)}
+.faq-item.open .faq-q .icon{background:var(--amber);border-color:var(--amber);color:var(--bg-deep);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease),padding 0.5s var(--ease)}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:26px}
+.faq-a p{color:var(--text-dim);font-size:15px;line-height:1.65;max-width:580px}
+
+/* ABOUT */
+.about-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+@media (max-width:900px){.about-wrap{grid-template-columns:1fr;gap:50px}}
+.about-img{position:relative;aspect-ratio:4/5;border:1px solid var(--line);overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.9) saturate(1.05)}
+.about-img::after{content:'EST. 2017';position:absolute;bottom:24px;left:24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--amber);background:rgba(10,9,7,0.7);backdrop-filter:blur(8px);padding:8px 14px}
+.about-text p{font-size:16px;color:var(--text-dim);line-height:1.7;margin-bottom:20px;max-width:560px}
+.about-text p.lead{font-family:'Cormorant Garamond',serif;font-size:24px;font-style:italic;color:var(--text);line-height:1.4;margin-bottom:30px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+.about-stats .stat .num{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--amber-bright);line-height:1;font-weight:300}
+.about-stats .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;color:var(--text-dim);text-transform:uppercase;margin-top:8px}
+
+/* CONTACT */
+.contact{background:var(--bg-deep);position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;inset:0;background-image:radial-gradient(ellipse 60% 40% at 80% 50%,rgba(240,160,66,0.12),transparent 70%),radial-gradient(ellipse 50% 30% at 20% 100%,rgba(240,160,66,0.08),transparent 70%);pointer-events:none}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;position:relative;z-index:2}
+@media (max-width:900px){.contact-wrap{grid-template-columns:1fr;gap:50px}}
+.contact h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1;letter-spacing:-0.025em;margin:20px 0 24px}
+.contact h2 em{font-style:italic;color:var(--amber-bright)}
+.contact .desc{color:var(--text-dim);max-width:440px;margin-bottom:40px;font-size:16px}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.contact-info .item{display:flex;flex-direction:column;gap:6px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.contact-info .item:last-child{border-bottom:none}
+.contact-info .item .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:0.16em;text-transform:uppercase}
+.contact-info .item .val{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--text)}
+.contact-info .item .val a{transition:color 0.3s var(--ease)}
+.contact-info .item .val a:hover{color:var(--amber-bright)}
+.form{display:flex;flex-direction:column;gap:18px}
+.form input,.form textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);padding:14px 0;font-size:16px;color:var(--text);transition:border-color 0.3s var(--ease);font-family:'Inter Tight',sans-serif}
+.form input::placeholder,.form textarea::placeholder{color:var(--text-mute)}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--amber)}
+.form textarea{min-height:100px;resize:vertical}
+.form button[type="submit"]{margin-top:12px;align-self:flex-start;background:var(--amber);color:var(--bg-deep);padding:16px 32px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;transition:all 0.3s var(--ease)}
+.form button[type="submit"]:hover{background:var(--amber-bright);box-shadow:0 0 30px rgba(255,185,90,0.4)}
+.form .agreement{font-size:12px;color:var(--text-mute);margin-top:8px}
+
+/* FOOTER */
+footer{background:var(--bg-deep);border-top:1px solid var(--line);padding:60px 0 30px;position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
+@media (max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-col h4{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:18px}
+.foot-col p,.foot-col a{display:block;font-size:14px;color:var(--text-dim);margin-bottom:10px;transition:color 0.3s var(--ease)}
+.foot-col a:hover{color:var(--amber-bright)}
+.foot-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--text);margin-top:16px;max-width:280px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:30px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--text-mute)}
+@media (max-width:600px){.foot-bottom{flex-direction:column;gap:12px;text-align:center}}
+
+/* MOBILE NAV */
+@media (max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex;flex-direction:column;gap:5px;width:30px;height:24px;justify-content:center;align-items:center;cursor:pointer}
+  .burger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all 0.3s var(--ease)}
+  .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .nav-right .cta-btn{display:none}
+  .mobile-menu{display:flex;position:fixed;top:0;right:0;width:80%;max-width:360px;height:100vh;background:var(--bg-deep);border-left:1px solid var(--line);padding:100px 32px 40px;transform:translateX(100%);transition:transform 0.5s var(--ease);z-index:99;flex-direction:column;gap:20px}
+  .mobile-menu.open{transform:translateX(0)}
+  .mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--text);padding:8px 0;border-bottom:1px solid var(--line)}
+  .mobile-menu .cta-btn{margin-top:20px;align-self:flex-start;font-family:'Inter Tight',sans-serif;font-size:12px;border-bottom:none}
+}
+
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <span class="dot"></span>
+      <span>LUMINEX</span>
+      <span class="sub" data-i18n="logo.sub">STEEL · LIGHT</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#tech" data-i18n="nav.tech">Технология</a>
+      <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+      <a href="#gallery" data-i18n="nav.gallery">Галерея</a>
+      <a href="#calc" data-i18n="nav.calc">Калькулятор</a>
+      <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
+      <a href="#about" data-i18n="nav.about">О нас</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button class="active" data-lang="ru">RU</button>
+        <span class="sep">/</span>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="#contact" class="cta-btn" data-i18n="nav.cta">Связаться</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#tech" data-i18n="nav.tech">Технология</a>
+  <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+  <a href="#gallery" data-i18n="nav.gallery">Галерея</a>
+  <a href="#calc" data-i18n="nav.calc">Калькулятор</a>
+  <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
+  <a href="#about" data-i18n="nav.about">О нас</a>
+  <a href="#contact" class="cta-btn" data-i18n="nav.cta">Связаться</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="eyebrow" data-i18n="hero.eyebrow">— Архитектурные заборы из нержавеющей стали</div>
+      <h1>
+        <span class="line"><span data-i18n="hero.t1">Свет, рождённый</span></span>
+        <span class="line"><span data-i18n="hero.t2">из <em>металла</em>.</span></span>
+        <span class="line"><span data-i18n="hero.t3">Сталь, дышащая ночью.</span></span>
+      </h1>
+      <p data-i18n="hero.p">Лазерная фрезировка по нержавейке, внутренний светотехнический контур и герметичная подложка. Забор, который меняется на закате — и становится скульптурой после темноты.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="cta-btn" data-i18n="hero.cta1">Смотреть коллекции</a>
+        <a href="#calc" class="cta-btn ghost" data-i18n="hero.cta2">Рассчитать стоимость</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="stat"><div class="num">7+</div><div class="lbl" data-i18n="hero.m1">лет работы</div></div>
+    <div class="stat"><div class="num">340</div><div class="lbl" data-i18n="hero.m2">проектов</div></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl" data-i18n="hero.m3">узоров</div></div>
+  </div>
+  <div class="hero-scroll">
+    <span data-i18n="hero.scroll">Прокрутите вниз</span>
+    <div class="line-dn"></div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span data-i18n="mq.1">Нержавеющая сталь AISI 304</span><span class="mdot"></span>
+    <span data-i18n="mq.2">Лазерная фрезировка 0.1мм</span><span class="mdot"></span>
+    <span data-i18n="mq.3">LED-подсветка IP68</span><span class="mdot"></span>
+    <span data-i18n="mq.4">Гарантия 15 лет</span><span class="mdot"></span>
+    <span data-i18n="mq.5">Индивидуальный дизайн</span><span class="mdot"></span>
+    <span data-i18n="mq.1">Нержавеющая сталь AISI 304</span><span class="mdot"></span>
+    <span data-i18n="mq.2">Лазерная фрезировка 0.1мм</span><span class="mdot"></span>
+    <span data-i18n="mq.3">LED-подсветка IP68</span><span class="mdot"></span>
+    <span data-i18n="mq.4">Гарантия 15 лет</span><span class="mdot"></span>
+    <span data-i18n="mq.5">Индивидуальный дизайн</span><span class="mdot"></span>
+  </div>
+</div>
+
+<section class="tech" id="tech">
+  <div class="container">
+    <div class="tech-head">
+      <div>
+        <div class="eyebrow" data-i18n="tech.eyebrow">— Технология / 01</div>
+        <h2 class="section-title" style="margin-top:18px;">
+          <span data-i18n="tech.t1">Три слоя.</span><br>
+          <em data-i18n="tech.t2">Одна история света.</em>
+        </h2>
+      </div>
+      <p data-i18n="tech.p">Каждая панель LUMINEX состоит из трёх инженерных слоёв. Внешний — фрезированная нержавейка с авторским узором. Средний — герметичная световая камера. Внутренний — матовая подложка, рассеивающая свет ровно по контуру.</p>
+    </div>
+
+    <div class="layers">
+      <div class="layers-viz">
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="steelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3a3530"/>
+              <stop offset="50%" stop-color="#1f1c17"/>
+              <stop offset="100%" stop-color="#0a0907"/>
+            </linearGradient>
+            <linearGradient id="amberGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffcb7d"/>
+              <stop offset="50%" stop-color="#f0a042"/>
+              <stop offset="100%" stop-color="#c47a25"/>
+            </linearGradient>
+            <linearGradient id="backplate" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2a2620"/>
+              <stop offset="100%" stop-color="#181612"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <mask id="treeMask">
+              <rect width="280" height="380" fill="white"/>
+              <g fill="none" stroke="black" stroke-linecap="round">
+                <path d="M40 380 L40 50 M85 380 L78 30 M140 380 L145 20 M200 380 L195 40 M250 380 L255 60" stroke-width="7"/>
+                <path d="M40 200 L20 150 M40 180 L70 130 M85 220 L60 170 M85 200 L120 150 M140 240 L100 180 M140 220 L180 160 M200 220 L160 160 M200 200 L240 150 M250 240 L220 180 M250 220 L270 170" stroke-width="3"/>
+                <path d="M40 120 L25 90 M40 100 L65 75 M85 130 L70 100 M85 110 L110 80 M140 140 L115 100 M140 120 L170 85 M200 130 L175 100 M200 110 L225 85 M250 140 L235 110 M250 120 L268 95" stroke-width="2"/>
+                <path d="M25 90 L15 75 M25 90 L18 100 M65 75 L55 60 M70 100 L62 90 M115 100 L105 88 M170 85 L162 72 M175 100 L168 90 M225 85 L218 72 M235 110 L228 100 M268 95 L260 82" stroke-width="1.2"/>
+                <path d="M40 280 L20 230 M85 290 L65 240 M140 300 L115 250 M200 290 L175 240 M250 280 L230 230" stroke-width="2.5"/>
+              </g>
+            </mask>
+          </defs>
+          <g transform="translate(150 80) skewY(-7)">
+            <rect width="280" height="380" fill="url(#backplate)" stroke="#3a3530" stroke-width="1"/>
+            <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="9" fill="#58524a" letter-spacing="2">03 — BACKPLATE</text>
+          </g>
+          <g transform="translate(110 110) skewY(-7)" filter="url(#glow)">
+            <rect width="280" height="380" fill="url(#amberGlow)" opacity="0.92"/>
+            <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="9" fill="#5a3a10" letter-spacing="2">02 — LIGHT</text>
+          </g>
+          <g transform="translate(70 140) skewY(-7)">
+            <rect width="280" height="380" fill="url(#steelGrad)" mask="url(#treeMask)" stroke="#4a4640" stroke-width="1"/>
+            <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a8377" letter-spacing="2">01 — STEEL CUT</text>
+          </g>
+          <g stroke="#58524a" stroke-width="0.5" fill="none">
+            <line x1="370" y1="170" x2="450" y2="170"/>
+            <line x1="410" y1="210" x2="470" y2="210"/>
+            <line x1="450" y1="250" x2="490" y2="250"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="8" fill="#8a8377" letter-spacing="1.5">
+            <text x="450" y="165">01</text>
+            <text x="470" y="205">02</text>
+            <text x="490" y="245">03</text>
+          </g>
+        </svg>
+      </div>
+      <div class="layer-list">
+        <div class="layer-item active">
+          <div class="num">01</div>
+          <div>
+            <h3 data-i18n="layer.1.t">Фрезированная нержавейка</h3>
+            <p data-i18n="layer.1.p">Лист AISI 304 толщиной 3–5 мм. Прорезается лазером ЧПУ по индивидуальному рисунку — деревья, флора, геометрия, фирменный узор. Кромка обрабатывается до зеркальной гладкости.</p>
+          </div>
+        </div>
+        <div class="layer-item">
+          <div class="num">02</div>
+          <div>
+            <h3 data-i18n="layer.2.t">Световая камера</h3>
+            <p data-i18n="layer.2.p">Между слоями — герметичная полость с LED-лентой по периметру. Температура свечения 2700K (тёплый янтарь) или 4000K (дневной). Класс защиты IP68, дистанционное управление.</p>
+          </div>
+        </div>
+        <div class="layer-item">
+          <div class="num">03</div>
+          <div>
+            <h3 data-i18n="layer.3.t">Матовая подложка</h3>
+            <p data-i18n="layer.3.p">Сталь с порошковым покрытием графитового или антрацитового тона. Рассеивает свет равномерно, без «горячих» пятен, и при выключенной подсветке остаётся непрозрачным фоном для рисунка.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="container">
+    <div class="catalog-head">
+      <div>
+        <div class="eyebrow" data-i18n="cat.eyebrow">— Каталог / 02</div>
+        <h2 class="section-title" style="margin-top:18px;">
+          <span data-i18n="cat.t1">Коллекции</span>&nbsp;<em data-i18n="cat.t2">LUMINEX</em>
+        </h2>
+      </div>
+      <p data-i18n="cat.p">Восемь базовых коллекций — отправная точка. Любой узор адаптируется под высоту, длину пролёта и архитектуру участка.</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" data-i18n="cat.f.all">Все</button>
+      <button class="filter-btn" data-filter="flora" data-i18n="cat.f.flora">Флора</button>
+      <button class="filter-btn" data-filter="fauna" data-i18n="cat.f.fauna">Фауна</button>
+      <button class="filter-btn" data-filter="geo" data-i18n="cat.f.geo">Геометрия</button>
+      <button class="filter-btn" data-filter="art" data-i18n="cat.f.art">Арт</button>
+    </div>
+    <div class="catalog-grid">
+      <article class="card" data-cat="flora">
+        <div class="card-img"><span class="card-badge" data-i18n="cat.bs">бестселлер</span><img src="images/branches-dark.jpg" alt="Verba" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Verba</h3>
+          <p class="desc" data-i18n="card.1.d">Графические переплетения ветвей. Эффект леса на закате.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">38 500<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+      <article class="card" data-cat="fauna">
+        <div class="card-img"><img src="images/deer-trees.jpg" alt="Silva" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Silva</h3>
+          <p class="desc" data-i18n="card.2.d">Лесной пейзаж с силуэтами животных. Сюжетная композиция длиной до 12м.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">52 000<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+      <article class="card" data-cat="flora">
+        <div class="card-img"><img src="images/dandelions.jpg" alt="Soffio" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Soffio</h3>
+          <p class="desc" data-i18n="card.3.d">Одуванчики на кортеновой стали. Точечная подсветка каждого цветка.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">44 800<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+      <article class="card" data-cat="flora">
+        <div class="card-img"><span class="card-badge" data-i18n="cat.bn">новинка</span><img src="images/bamboo.jpg" alt="Take" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Take</h3>
+          <p class="desc" data-i18n="card.4.d">Бамбуковые стебли. Восточный минимализм для современных садов.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">41 200<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+      <article class="card" data-cat="fauna">
+        <div class="card-img"><img src="images/forest-animals.jpg" alt="Fauna" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Fauna</h3>
+          <p class="desc" data-i18n="card.5.d">Панорама обитателей леса. Олень, кабан, листва, солнце — детализированный сюжет.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">58 500<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+      <article class="card" data-cat="fauna">
+        <div class="card-img"><img src="images/flora-bird.jpg" alt="Aurora" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Aurora</h3>
+          <p class="desc" data-i18n="card.6.d">Птицы и травы в утреннем свете. Камерное, лиричное настроение.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">46 700<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+      <article class="card" data-cat="art">
+        <div class="card-img"><span class="card-badge" data-i18n="cat.blim">лимитед</span><img src="images/stained-glass.jpg" alt="Vitrage" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Vitrage</h3>
+          <p class="desc" data-i18n="card.7.d">Витраж с цветным стеклом внутри стального контура. Работает на просвет днём.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">78 000<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+      <article class="card" data-cat="geo">
+        <div class="card-img"><img src="images/pattern-grid.jpg" alt="Grid" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Grid</h3>
+          <p class="desc" data-i18n="card.8.d">Геометрические паттерны: соты, плетения, орнамент. 25+ готовых рисунков.</p>
+          <div class="card-foot"><div class="price"><span class="from" data-i18n="card.from">от</span><span class="val">34 900<span class="unit">₽/м²</span></span></div><div class="card-arrow">→</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="catalog-head">
+      <div>
+        <div class="eyebrow" data-i18n="gal.eyebrow">— Реализованные проекты / 03</div>
+        <h2 class="section-title" style="margin-top:18px;">
+          <span data-i18n="gal.t1">Как это</span>&nbsp;<em data-i18n="gal.t2">выглядит вживую</em>
+        </h2>
+      </div>
+      <p data-i18n="gal.p">Фрагменты установленных заборов в сумерках, на закате и при полной темноте.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item g-1" data-label="MOSCOW · 2024"><img src="images/hero-night.jpg" alt=""></div>
+      <div class="g-item g-2" data-label="ST.PETERSBURG · 2024"><img src="images/branches-dark.jpg" alt=""></div>
+      <div class="g-item g-3" data-label="SOCHI · 2023"><img src="images/forest-animals.jpg" alt=""></div>
+      <div class="g-item g-4" data-label="KAZAN · 2024"><img src="images/dandelions.jpg" alt=""></div>
+      <div class="g-item g-5" data-label="MOSCOW · 2025"><img src="images/deer-trees.jpg" alt=""></div>
+      <div class="g-item g-6" data-label="EKATERINBURG · 2024"><img src="images/bamboo.jpg" alt=""></div>
+      <div class="g-item g-7" data-label="SOCHI · 2025"><img src="images/flora-bird.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="container">
+    <div class="tech-head">
+      <div>
+        <div class="eyebrow" data-i18n="calc.eyebrow">— Калькулятор / 04</div>
+        <h2 class="section-title" style="margin-top:18px;">
+          <span data-i18n="calc.t1">Предварительный</span>&nbsp;<em data-i18n="calc.t2">расчёт</em>
+        </h2>
+      </div>
+      <p data-i18n="calc.p">Точная стоимость зависит от рисунка, сложности монтажа и геометрии участка — но порядок цифр виден сразу.</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-form">
+        <div class="calc-row">
+          <div class="lbl-flex"><label data-i18n="calc.len">Длина забора, м</label><span class="val" id="lenVal">20</span></div>
+          <input type="range" id="lenInput" min="5" max="100" value="20" step="1">
+        </div>
+        <div class="calc-row">
+          <div class="lbl-flex"><label data-i18n="calc.hgt">Высота, м</label><span class="val" id="hgtVal">2.0</span></div>
+          <input type="range" id="hgtInput" min="1.0" max="3.0" value="2.0" step="0.1">
+        </div>
+        <div class="calc-row">
+          <label data-i18n="calc.col">Коллекция</label>
+          <div class="option-group" id="collectionGroup">
+            <button data-price="34900" class="selected">Grid</button>
+            <button data-price="38500">Verba</button>
+            <button data-price="41200">Take</button>
+            <button data-price="46700">Aurora</button>
+            <button data-price="52000">Silva</button>
+            <button data-price="58500">Fauna</button>
+          </div>
+        </div>
+        <div class="calc-row">
+          <label data-i18n="calc.light">Подсветка</label>
+          <div class="option-group" id="lightGroup">
+            <button data-mult="1" data-i18n="calc.lopt1">Без подсветки</button>
+            <button data-mult="1.18" class="selected" data-i18n="calc.lopt2">LED 2700K (тёплый)</button>
+            <button data-mult="1.18" data-i18n="calc.lopt3">LED 4000K (дневной)</button>
+            <button data-mult="1.32" data-i18n="calc.lopt4">RGB + управление</button>
+          </div>
+        </div>
+        <div class="calc-row">
+          <label data-i18n="calc.mount">Монтаж</label>
+          <div class="option-group" id="mountGroup">
+            <button data-mount="0" class="selected" data-i18n="calc.mopt1">Самовывоз</button>
+            <button data-mount="3500" data-i18n="calc.mopt2">Доставка</button>
+            <button data-mount="9500" data-i18n="calc.mopt3">Под ключ</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="eyebrow" data-i18n="calc.r.eb">— Ваша конфигурация</div>
+        <div class="price-big" id="totalPrice">1 644 000 ₽</div>
+        <div class="price-note" data-i18n="calc.r.note">Цена ориентировочная · точный расчёт после замера</div>
+        <div class="calc-breakdown">
+          <div class="row"><span class="k" data-i18n="calc.r.area">Площадь полотна</span><span class="v" id="areaVal">40 м²</span></div>
+          <div class="row"><span class="k" data-i18n="calc.r.panel">Цена за м²</span><span class="v" id="ppmVal">41 182 ₽</span></div>
+          <div class="row"><span class="k" data-i18n="calc.r.mountrow">Монтаж и доставка</span><span class="v" id="mountValOut">0 ₽</span></div>
+        </div>
+        <a href="#contact" class="cta-btn" data-i18n="calc.r.cta">Запросить точную смету</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-head">
+      <div class="eyebrow" data-i18n="rev.eyebrow">— Отзывы / 05</div>
+      <h2 class="section-title" style="margin-top:18px;">
+        <span data-i18n="rev.t1">Что говорят</span>&nbsp;<em data-i18n="rev.t2">владельцы</em>
+      </h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <span class="qm">”</span>
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="text" data-i18n="rev.1.t">Забор стал главным акцентом участка. Соседи приходят фотографировать в сумерках — серьёзно. Качество стали и сварки на уровне дорогих европейских брендов.</p>
+        <div class="author">
+          <div class="avatar">А</div>
+          <div class="info"><div class="name" data-i18n="rev.1.n">Алексей Воронцов</div><div class="loc">Silva · 18 м</div></div>
+        </div>
+      </div>
+      <div class="review">
+        <span class="qm">”</span>
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="text" data-i18n="rev.2.t">Долго выбирали между разными производителями. У LUMINEX подкупили честная коммуникация и реальный замер с 3D-визуализацией до оплаты. Сделали индивидуальный рисунок с инициалами в орнаменте.</p>
+        <div class="author">
+          <div class="avatar">М</div>
+          <div class="info"><div class="name" data-i18n="rev.2.n">Мария Стеблева</div><div class="loc">Custom · 32 м</div></div>
+        </div>
+      </div>
+      <div class="review">
+        <span class="qm">”</span>
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="text" data-i18n="rev.3.t">Стоит уже третью зиму. Никаких потёков, ржавчины, проблем с подсветкой. Лента работает как в первый день. Поставил бы ещё, если бы участок позволял.</p>
+        <div class="author">
+          <div class="avatar">Д</div>
+          <div class="info"><div class="name" data-i18n="rev.3.n">Дмитрий Карелин</div><div class="loc">Verba · 24 м</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="faq-wrap">
+      <div>
+        <div class="eyebrow" data-i18n="faq.eyebrow">— Вопросы / 06</div>
+        <h2 class="section-title" style="margin-top:18px;">
+          <span data-i18n="faq.t1">Часто</span><br><em data-i18n="faq.t2">спрашивают</em>
+        </h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q"><span data-i18n="faq.1.q">Сколько служит забор и подсветка?</span><span class="icon">+</span></button>
+          <div class="faq-a"><p data-i18n="faq.1.a">Полотно из AISI 304 рассчитано на 50+ лет — не темнеет и не коррозирует даже в прибрежном климате. LED-контур имеет ресурс ~50 000 часов (около 17 лет ежедневной работы по 8 часов). Гарантия завода — 15 лет на металл и 5 лет на электронику.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-i18n="faq.2.q">Можно ли сделать собственный рисунок?</span><span class="icon">+</span></button>
+          <div class="faq-a"><p data-i18n="faq.2.a">Да. Принимаем любой векторный или растровый эскиз — наш дизайнер адаптирует его под технологию резки и пришлёт 3D-визуализацию до запуска в производство. Стоимость кастом-дизайна — от 25 000 ₽ независимо от размера тиража.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-i18n="faq.3.q">Сколько времени занимает производство и монтаж?</span><span class="icon">+</span></button>
+          <div class="faq-a"><p data-i18n="faq.3.a">От подписания договора до монтажа — 4–6 недель. Замер и согласование рисунка — 7–10 дней, фрезировка и сборка панелей — 18–25 дней, установка на готовый фундамент — 1–3 дня в зависимости от длины.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-i18n="faq.4.q">Что с обслуживанием подсветки?</span><span class="icon">+</span></button>
+          <div class="faq-a"><p data-i18n="faq.4.a">Световой контур герметизирован классом IP68, лента и блок питания вынесены в сервисный отсек у опоры. Замена занимает 15 минут и не требует вскрытия панели. По желанию подключаем «умный дом» (Home Assistant, Apple HomeKit).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-i18n="faq.5.q">Есть ли выезд за пределы Москвы и СПб?</span><span class="icon">+</span></button>
+          <div class="faq-a"><p data-i18n="faq.5.a">Да, работаем по всей России и СНГ. Для удалённых регионов производство и монтаж — два этапа: панели приезжают упакованными, монтажная бригада прилетает отдельно. Логистика рассчитывается индивидуально.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span data-i18n="faq.6.q">Можно ли установить на старый фундамент?</span><span class="icon">+</span></button>
+          <div class="faq-a"><p data-i18n="faq.6.a">Чаще да. После замера определяем несущую способность и геометрию. При необходимости устанавливаем дополнительные кронштейны или усиливаем опоры. Полная замена фундамента нужна только в редких случаях.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-img"><img src="images/pattern-trees.jpg" alt=""></div>
+      <div class="about-text">
+        <div class="eyebrow" data-i18n="ab.eyebrow">— О мастерской / 07</div>
+        <h2 class="section-title" style="margin:20px 0 30px;">
+          <span data-i18n="ab.t1">Сталь.</span>&nbsp;<em data-i18n="ab.t2">Свет.</em><br>
+          <span data-i18n="ab.t3">Ремесло.</span>
+        </h2>
+        <p class="lead" data-i18n="ab.lead">Мы — небольшая мастерская из 14 человек: инженеры, дизайнеры, сварщики и электрики. С 2017 года делаем то, что начиналось как эксперимент.</p>
+        <p data-i18n="ab.p1">Каждый забор LUMINEX проходит через руки одного дизайнера от эскиза до сдачи. Никакого конвейера. Все панели режутся на собственном оборудовании в Подмосковье, нержавейка — из подтверждённой европейской поставки.</p>
+        <p data-i18n="ab.p2">Мы не продаём «дёшево и быстро». Мы делаем заборы, которые ставят один раз и потом фотографируют гости.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="num">340+</div><div class="lbl" data-i18n="ab.s1">проектов</div></div>
+          <div class="stat"><div class="num">14</div><div class="lbl" data-i18n="ab.s2">мастеров</div></div>
+          <div class="stat"><div class="num">15</div><div class="lbl" data-i18n="ab.s3">лет гарантии</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-wrap">
+    <div>
+      <div class="eyebrow" data-i18n="cont.eyebrow">— Связаться / 08</div>
+      <h2><span data-i18n="cont.t1">Расскажите про</span><br><em data-i18n="cont.t2">свой проект</em></h2>
+      <p class="desc" data-i18n="cont.p">Ответим в течение рабочего дня. Расскажите про участок, ориентировочную длину забора и стиль — пришлём примеры и предварительную смету.</p>
+      <div class="contact-info">
+        <div class="item"><span class="lbl" data-i18n="cont.tel">Телефон</span><span class="val"><a href="tel:+74951234567">+7 (495) 123-45-67</a></span></div>
+        <div class="item"><span class="lbl">Email</span><span class="val"><a href="mailto:hello@luminex.studio">hello@luminex.studio</a></span></div>
+        <div class="item"><span class="lbl" data-i18n="cont.studio">Шоурум и производство</span><span class="val" data-i18n="cont.addr">Москва, Каширское ш., 65с2</span></div>
+        <div class="item"><span class="lbl" data-i18n="cont.hours">Часы работы</span><span class="val" data-i18n="cont.hval">Пн–Сб 10:00–20:00</span></div>
+      </div>
+    </div>
+    <form class="form" onsubmit="event.preventDefault(); alert('Спасибо! Заявка отправлена. (Демо-форма)'); this.reset();">
+      <div><input type="text" required placeholder="Имя" data-i18n-ph="form.name"></div>
+      <div><input type="tel" required placeholder="Телефон" data-i18n-ph="form.tel"></div>
+      <div><input type="email" placeholder="Email (необязательно)" data-i18n-ph="form.email"></div>
+      <div><textarea placeholder="Расскажите про проект: длина забора, коллекция, особенности участка..." data-i18n-ph="form.msg"></textarea></div>
+      <button type="submit" data-i18n="form.btn">Отправить заявку</button>
+      <p class="agreement" data-i18n="form.agr">Нажимая «Отправить», вы соглашаетесь с обработкой персональных данных.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a href="#top" class="logo" style="font-size:24px;"><span class="dot"></span><span>LUMINEX</span></a>
+        <p class="foot-tagline" data-i18n="ft.tag">Заборы, которые превращают участок в архитектуру.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="ft.h1">Навигация</h4>
+        <a href="#tech" data-i18n="nav.tech">Технология</a>
+        <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+        <a href="#gallery" data-i18n="nav.gallery">Галерея</a>
+        <a href="#calc" data-i18n="nav.calc">Калькулятор</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="ft.h2">Контакты</h4>
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:hello@luminex.studio">hello@luminex.studio</a>
+        <p data-i18n="cont.addr">Москва, Каширское ш., 65с2</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="ft.h3">Соцсети</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 LUMINEX STUDIO · <span data-i18n="ft.rights">Все права защищены</span></span>
+      <span data-i18n="ft.policy">Политика конфиденциальности · Договор оферты</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const i18n = {
+  ru: {
+    'logo.sub':'STEEL · LIGHT','nav.tech':'Технология','nav.catalog':'Каталог','nav.gallery':'Галерея','nav.calc':'Калькулятор','nav.reviews':'Отзывы','nav.about':'О нас','nav.cta':'Связаться',
+    'hero.eyebrow':'— Архитектурные заборы из нержавеющей стали','hero.t1':'Свет, рождённый','hero.t2':'из <em>металла</em>.','hero.t3':'Сталь, дышащая ночью.',
+    'hero.p':'Лазерная фрезировка по нержавейке, внутренний светотехнический контур и герметичная подложка. Забор, который меняется на закате — и становится скульптурой после темноты.',
+    'hero.cta1':'Смотреть коллекции','hero.cta2':'Рассчитать стоимость','hero.m1':'лет работы','hero.m2':'проектов','hero.m3':'узоров','hero.scroll':'Прокрутите вниз',
+    'mq.1':'Нержавеющая сталь AISI 304','mq.2':'Лазерная фрезировка 0.1мм','mq.3':'LED-подсветка IP68','mq.4':'Гарантия 15 лет','mq.5':'Индивидуальный дизайн',
+    'tech.eyebrow':'— Технология / 01','tech.t1':'Три слоя.','tech.t2':'Одна история света.',
+    'tech.p':'Каждая панель LUMINEX состоит из трёх инженерных слоёв. Внешний — фрезированная нержавейка с авторским узором. Средний — герметичная световая камера. Внутренний — матовая подложка, рассеивающая свет ровно по контуру.',
+    'layer.1.t':'Фрезированная нержавейка','layer.1.p':'Лист AISI 304 толщиной 3–5 мм. Прорезается лазером ЧПУ по индивидуальному рисунку — деревья, флора, геометрия, фирменный узор. Кромка обрабатывается до зеркальной гладкости.',
+    'layer.2.t':'Световая камера','layer.2.p':'Между слоями — герметичная полость с LED-лентой по периметру. Температура свечения 2700K (тёплый янтарь) или 4000K (дневной). Класс защиты IP68, дистанционное управление.',
+    'layer.3.t':'Матовая подложка','layer.3.p':'Сталь с порошковым покрытием графитового или антрацитового тона. Рассеивает свет равномерно, без «горячих» пятен, и при выключенной подсветке остаётся непрозрачным фоном для рисунка.',
+    'cat.eyebrow':'— Каталог / 02','cat.t1':'Коллекции','cat.t2':'LUMINEX','cat.p':'Восемь базовых коллекций — отправная точка. Любой узор адаптируется под высоту, длину пролёта и архитектуру участка.',
+    'cat.f.all':'Все','cat.f.flora':'Флора','cat.f.fauna':'Фауна','cat.f.geo':'Геометрия','cat.f.art':'Арт',
+    'cat.bs':'бестселлер','cat.bn':'новинка','cat.blim':'лимитед','card.from':'от',
+    'card.1.d':'Графические переплетения ветвей. Эффект леса на закате.','card.2.d':'Лесной пейзаж с силуэтами животных. Сюжетная композиция длиной до 12м.','card.3.d':'Одуванчики на кортеновой стали. Точечная подсветка каждого цветка.','card.4.d':'Бамбуковые стебли. Восточный минимализм для современных садов.','card.5.d':'Панорама обитателей леса. Олень, кабан, листва, солнце — детализированный сюжет.','card.6.d':'Птицы и травы в утреннем свете. Камерное, лиричное настроение.','card.7.d':'Витраж с цветным стеклом внутри стального контура. Работает на просвет днём.','card.8.d':'Геометрические паттерны: соты, плетения, орнамент. 25+ готовых рисунков.',
+    'gal.eyebrow':'— Реализованные проекты / 03','gal.t1':'Как это','gal.t2':'выглядит вживую','gal.p':'Фрагменты установленных заборов в сумерках, на закате и при полной темноте.',
+    'calc.eyebrow':'— Калькулятор / 04','calc.t1':'Предварительный','calc.t2':'расчёт','calc.p':'Точная стоимость зависит от рисунка, сложности монтажа и геометрии участка — но порядок цифр виден сразу.',
+    'calc.len':'Длина забора, м','calc.hgt':'Высота, м','calc.col':'Коллекция','calc.light':'Подсветка',
+    'calc.lopt1':'Без подсветки','calc.lopt2':'LED 2700K (тёплый)','calc.lopt3':'LED 4000K (дневной)','calc.lopt4':'RGB + управление',
+    'calc.mount':'Монтаж','calc.mopt1':'Самовывоз','calc.mopt2':'Доставка','calc.mopt3':'Под ключ',
+    'calc.r.eb':'— Ваша конфигурация','calc.r.note':'Цена ориентировочная · точный расчёт после замера','calc.r.area':'Площадь полотна','calc.r.panel':'Цена за м²','calc.r.mountrow':'Монтаж и доставка','calc.r.cta':'Запросить точную смету',
+    'rev.eyebrow':'— Отзывы / 05','rev.t1':'Что говорят','rev.t2':'владельцы',
+    'rev.1.t':'Забор стал главным акцентом участка. Соседи приходят фотографировать в сумерках — серьёзно. Качество стали и сварки на уровне дорогих европейских брендов.','rev.1.n':'Алексей Воронцов',
+    'rev.2.t':'Долго выбирали между разными производителями. У LUMINEX подкупили честная коммуникация и реальный замер с 3D-визуализацией до оплаты. Сделали индивидуальный рисунок с инициалами в орнаменте.','rev.2.n':'Мария Стеблева',
+    'rev.3.t':'Стоит уже третью зиму. Никаких потёков, ржавчины, проблем с подсветкой. Лента работает как в первый день. Поставил бы ещё, если бы участок позволял.','rev.3.n':'Дмитрий Карелин',
+    'faq.eyebrow':'— Вопросы / 06','faq.t1':'Часто','faq.t2':'спрашивают',
+    'faq.1.q':'Сколько служит забор и подсветка?','faq.1.a':'Полотно из AISI 304 рассчитано на 50+ лет — не темнеет и не коррозирует даже в прибрежном климате. LED-контур имеет ресурс ~50 000 часов (около 17 лет ежедневной работы по 8 часов). Гарантия завода — 15 лет на металл и 5 лет на электронику.',
+    'faq.2.q':'Можно ли сделать собственный рисунок?','faq.2.a':'Да. Принимаем любой векторный или растровый эскиз — наш дизайнер адаптирует его под технологию резки и пришлёт 3D-визуализацию до запуска в производство. Стоимость кастом-дизайна — от 25 000 ₽ независимо от размера тиража.',
+    'faq.3.q':'Сколько времени занимает производство и монтаж?','faq.3.a':'От подписания договора до монтажа — 4–6 недель. Замер и согласование рисунка — 7–10 дней, фрезировка и сборка панелей — 18–25 дней, установка на готовый фундамент — 1–3 дня в зависимости от длины.',
+    'faq.4.q':'Что с обслуживанием подсветки?','faq.4.a':'Световой контур герметизирован классом IP68, лента и блок питания вынесены в сервисный отсек у опоры. Замена занимает 15 минут и не требует вскрытия панели. По желанию подключаем «умный дом» (Home Assistant, Apple HomeKit).',
+    'faq.5.q':'Есть ли выезд за пределы Москвы и СПб?','faq.5.a':'Да, работаем по всей России и СНГ. Для удалённых регионов производство и монтаж — два этапа: панели приезжают упакованными, монтажная бригада прилетает отдельно. Логистика рассчитывается индивидуально.',
+    'faq.6.q':'Можно ли установить на старый фундамент?','faq.6.a':'Чаще да. После замера определяем несущую способность и геометрию. При необходимости устанавливаем дополнительные кронштейны или усиливаем опоры. Полная замена фундамента нужна только в редких случаях.',
+    'ab.eyebrow':'— О мастерской / 07','ab.t1':'Сталь.','ab.t2':'Свет.','ab.t3':'Ремесло.',
+    'ab.lead':'Мы — небольшая мастерская из 14 человек: инженеры, дизайнеры, сварщики и электрики. С 2017 года делаем то, что начиналось как эксперимент.',
+    'ab.p1':'Каждый забор LUMINEX проходит через руки одного дизайнера от эскиза до сдачи. Никакого конвейера. Все панели режутся на собственном оборудовании в Подмосковье, нержавейка — из подтверждённой европейской поставки.',
+    'ab.p2':'Мы не продаём «дёшево и быстро». Мы делаем заборы, которые ставят один раз и потом фотографируют гости.',
+    'ab.s1':'проектов','ab.s2':'мастеров','ab.s3':'лет гарантии',
+    'cont.eyebrow':'— Связаться / 08','cont.t1':'Расскажите про','cont.t2':'свой проект',
+    'cont.p':'Ответим в течение рабочего дня. Расскажите про участок, ориентировочную длину забора и стиль — пришлём примеры и предварительную смету.',
+    'cont.tel':'Телефон','cont.studio':'Шоурум и производство','cont.addr':'Москва, Каширское ш., 65с2','cont.hours':'Часы работы','cont.hval':'Пн–Сб 10:00–20:00',
+    'form.name':'Имя','form.tel':'Телефон','form.email':'Email (необязательно)','form.msg':'Расскажите про проект: длина забора, коллекция, особенности участка...','form.btn':'Отправить заявку','form.agr':'Нажимая «Отправить», вы соглашаетесь с обработкой персональных данных.',
+    'ft.tag':'Заборы, которые превращают участок в архитектуру.','ft.h1':'Навигация','ft.h2':'Контакты','ft.h3':'Соцсети','ft.rights':'Все права защищены','ft.policy':'Политика конфиденциальности · Договор оферты'
+  },
+  en: {
+    'logo.sub':'STEEL · LIGHT','nav.tech':'Technology','nav.catalog':'Catalog','nav.gallery':'Gallery','nav.calc':'Calculator','nav.reviews':'Reviews','nav.about':'About','nav.cta':'Get in touch',
+    'hero.eyebrow':'— Architectural stainless steel fences','hero.t1':'Light, born','hero.t2':'from <em>metal</em>.','hero.t3':'Steel that breathes at night.',
+    'hero.p':'Laser-cut stainless steel, an internal lighting chamber and a sealed back-plate. A fence that transforms at dusk — and becomes sculpture after dark.',
+    'hero.cta1':'Browse collections','hero.cta2':'Estimate the cost','hero.m1':'years of work','hero.m2':'projects','hero.m3':'patterns','hero.scroll':'Scroll down',
+    'mq.1':'Stainless steel AISI 304','mq.2':'Laser-cut to 0.1mm','mq.3':'LED lighting IP68','mq.4':'15-year warranty','mq.5':'Custom design',
+    'tech.eyebrow':'— Technology / 01','tech.t1':'Three layers.','tech.t2':'One story of light.',
+    'tech.p':'Every LUMINEX panel is built from three engineered layers. Outer — laser-cut stainless steel with the signature pattern. Middle — a sealed lighting chamber. Inner — a matte back-plate that diffuses light evenly along every contour.',
+    'layer.1.t':'Laser-cut stainless steel','layer.1.p':'AISI 304 sheet, 3–5 mm thick. Cut by CNC laser following any custom pattern — trees, flora, geometry, branded ornament. Edges polished to a mirror finish.',
+    'layer.2.t':'Lighting chamber','layer.2.p':'A sealed cavity holds an LED strip along the perimeter. Choice of 2700K (warm amber) or 4000K (daylight). IP68 rated, remote-controlled.',
+    'layer.3.t':'Matte back-plate','layer.3.p':'Powder-coated steel in graphite or anthracite. Diffuses light without hot-spots and stays an opaque backdrop for the pattern when the light is off.',
+    'cat.eyebrow':'— Catalog / 02','cat.t1':'Collections','cat.t2':'LUMINEX','cat.p':'Eight base collections — a starting point. Any pattern can be adapted to your span, height and site architecture.',
+    'cat.f.all':'All','cat.f.flora':'Flora','cat.f.fauna':'Fauna','cat.f.geo':'Geometry','cat.f.art':'Art',
+    'cat.bs':'bestseller','cat.bn':'new','cat.blim':'limited','card.from':'from',
+    'card.1.d':'Graphic interlacing of branches. A forest-at-dusk effect.','card.2.d':'Forest scene with animal silhouettes. A continuous narrative up to 12 m.','card.3.d':'Dandelions on corten steel. Pinpoint backlight for every blossom.','card.4.d':'Bamboo stalks. Eastern minimalism for contemporary gardens.','card.5.d':'A panorama of forest life. Deer, boar, foliage, sun — a detailed scene.','card.6.d':'Birds and grasses in morning light. An intimate, lyrical mood.','card.7.d':'Coloured glass inside a steel contour. Glows on the day-side too.','card.8.d':'Geometric patterns: honeycomb, weave, ornament. 25+ ready designs.',
+    'gal.eyebrow':'— Completed projects / 03','gal.t1':'How it','gal.t2':'looks in person','gal.p':'Fragments of installed fences at dusk, sunset and full dark.',
+    'calc.eyebrow':'— Calculator / 04','calc.t1':'Preliminary','calc.t2':'estimate','calc.p':'The exact price depends on the pattern, install complexity and site geometry — but the order of magnitude is visible right away.',
+    'calc.len':'Length, m','calc.hgt':'Height, m','calc.col':'Collection','calc.light':'Lighting',
+    'calc.lopt1':'No lighting','calc.lopt2':'LED 2700K (warm)','calc.lopt3':'LED 4000K (daylight)','calc.lopt4':'RGB + control',
+    'calc.mount':'Installation','calc.mopt1':'Pickup','calc.mopt2':'Delivery','calc.mopt3':'Turn-key',
+    'calc.r.eb':'— Your configuration','calc.r.note':'Indicative price · exact quote after site visit','calc.r.area':'Panel area','calc.r.panel':'Price per m²','calc.r.mountrow':'Install and delivery','calc.r.cta':'Request exact quote',
+    'rev.eyebrow':'— Reviews / 05','rev.t1':'What owners','rev.t2':'are saying',
+    'rev.1.t':'The fence became the main accent of the property. Neighbours come to photograph it at dusk — seriously. The steel and welding are on par with expensive European brands.','rev.1.n':'Alexey Vorontsov',
+    'rev.2.t':'We compared producers for a long time. LUMINEX won us over with honest communication and a real on-site 3D visualisation before any payment. They made us a custom pattern with our initials woven into the ornament.','rev.2.n':'Maria Stebleva',
+    'rev.3.t':'Third winter standing. No staining, no rust, no problems with the lighting. The strip works like day one. Would order another if my plot allowed.','rev.3.n':'Dmitry Karelin',
+    'faq.eyebrow':'— Questions / 06','faq.t1':'Frequently','faq.t2':'asked',
+    'faq.1.q':'How long does the fence and lighting last?','faq.1.a':'The AISI 304 panel is rated for 50+ years — no darkening or corrosion, even in coastal climate. The LED contour has a ~50 000 hour rating (about 17 years of daily 8-hour use). Factory warranty: 15 years on metal, 5 years on electronics.',
+    'faq.2.q':'Can you cut a custom pattern?','faq.2.a':'Yes. We take any vector or raster sketch — our designer adapts it for the cutting process and sends a 3D visualisation before manufacturing starts. Custom design fee: from 25 000 ₽, regardless of batch size.',
+    'faq.3.q':'How long does production and install take?','faq.3.a':'From contract to install — 4 to 6 weeks. Survey and design approval: 7–10 days. Cutting and panel assembly: 18–25 days. Installation onto a prepared foundation: 1–3 days depending on length.',
+    'faq.4.q':'What about maintenance of the lighting?','faq.4.a':'The lighting chamber is sealed to IP68; the strip and PSU sit in a service compartment by the post. Replacement takes 15 minutes and does not require opening the panel. We optionally integrate with Home Assistant or Apple HomeKit.',
+    'faq.5.q':'Do you work outside Moscow and St. Petersburg?','faq.5.a':'Yes, across all of Russia and CIS. For remote regions the work is two-staged: panels arrive packed, the install crew flies in separately. Logistics is calculated individually.',
+    'faq.6.q':'Can you install on an existing old foundation?','faq.6.a':'Usually yes. After survey we evaluate load capacity and geometry. If needed we add reinforcement brackets or strengthen the posts. A full foundation rebuild is rare.',
+    'ab.eyebrow':'— About the studio / 07','ab.t1':'Steel.','ab.t2':'Light.','ab.t3':'Craft.',
+    'ab.lead':'We are a small workshop of 14: engineers, designers, welders and electricians. Since 2017 we do what started as an experiment.',
+    'ab.p1':'Every LUMINEX fence passes through the hands of a single designer from sketch to handover. No conveyor. All panels are cut on our own equipment outside Moscow; the steel comes from a verified European supplier.',
+    'ab.p2':'We don\'t sell "cheap and fast". We make fences you put up once and that guests then photograph.',
+    'ab.s1':'projects','ab.s2':'craftsmen','ab.s3':'years warranty',
+    'cont.eyebrow':'— Get in touch / 08','cont.t1':'Tell us about','cont.t2':'your project',
+    'cont.p':'We respond within one working day. Share the site, approximate length and the style — we will send references and a preliminary estimate.',
+    'cont.tel':'Phone','cont.studio':'Showroom and production','cont.addr':'Moscow, Kashirskoye sh. 65/2','cont.hours':'Hours','cont.hval':'Mon–Sat 10:00–20:00',
+    'form.name':'Name','form.tel':'Phone','form.email':'Email (optional)','form.msg':'Tell us about the project: fence length, collection, site details...','form.btn':'Send request','form.agr':'By clicking "Send" you consent to personal data processing.',
+    'ft.tag':'Fences that turn a plot into architecture.','ft.h1':'Navigation','ft.h2':'Contacts','ft.h3':'Social','ft.rights':'All rights reserved','ft.policy':'Privacy policy · Terms of service'
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (i18n[lang] && i18n[lang][k] !== undefined) el.innerHTML = i18n[lang][k];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.dataset.i18nPh;
+    if (i18n[lang] && i18n[lang][k] !== undefined) el.placeholder = i18n[lang][k];
+  });
+  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  updateCalc();
+}
+document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+// HEADER SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// MOBILE MENU
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobile-menu');
+burger.addEventListener('click', () => { burger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); mobileMenu.classList.remove('open'); }));
+
+// LAYERS HOVER
+document.querySelectorAll('.layer-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.layer-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// CATALOG FILTER
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(c => { c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none'; });
+  });
+});
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// CALCULATOR
+const lenInput = document.getElementById('lenInput');
+const hgtInput = document.getElementById('hgtInput');
+const lenVal = document.getElementById('lenVal');
+const hgtVal = document.getElementById('hgtVal');
+function setupGroup(id){
+  const g = document.getElementById(id);
+  g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    g.querySelectorAll('button').forEach(bb => bb.classList.remove('selected'));
+    b.classList.add('selected'); updateCalc();
+  }));
+}
+setupGroup('collectionGroup'); setupGroup('lightGroup'); setupGroup('mountGroup');
+
+function formatRub(n){ return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ') + ' ₽'; }
+
+function updateCalc(){
+  const len = parseFloat(lenInput.value);
+  const hgt = parseFloat(hgtInput.value);
+  const area = len * hgt;
+  const basePrice = parseFloat(document.querySelector('#collectionGroup .selected').dataset.price);
+  const mult = parseFloat(document.querySelector('#lightGroup .selected').dataset.mult);
+  const mountPerM = parseFloat(document.querySelector('#mountGroup .selected').dataset.mount);
+  const mountTotal = mountPerM * len;
+  const ppm = basePrice * mult;
+  const total = area * ppm + mountTotal;
+  lenVal.textContent = len;
+  hgtVal.textContent = hgt.toFixed(1);
+  document.getElementById('areaVal').textContent = area.toFixed(1).replace('.0','') + ' м²';
+  document.getElementById('ppmVal').textContent = formatRub(ppm);
+  document.getElementById('mountValOut').textContent = formatRub(mountTotal);
+  document.getElementById('totalPrice').textContent = formatRub(total);
+}
+lenInput.addEventListener('input', updateCalc);
+hgtInput.addEventListener('input', updateCalc);
+updateCalc();
+
+// FADE-IN
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('section').forEach(s => { if (!s.classList.contains('hero')) { s.classList.add('fade-in'); io.observe(s); } });
+</script>
+</body>
+</html>
